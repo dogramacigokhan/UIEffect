@@ -183,10 +183,8 @@ namespace Coffee.UIEffects
             var shaderVariantId = (uint) (((int) m_EffectMode << 6) + ((int) m_ColorMode << 9) +
                                           ((int) m_BlurMode << 11) + ((m_AdvancedBlur ? 1 : 0) << 13));
             return new Hash128(
-                (uint) material.GetInstanceID(),
-                k_ShaderId + shaderVariantId,
-                0,
-                0
+                EntityId.ToULong(material.GetEntityId()),
+                k_ShaderId + shaderVariantId
             );
         }
 

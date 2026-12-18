@@ -222,13 +222,13 @@ namespace Coffee.UIEffects
                 return k_InvalidHash;
 
             var shaderVariantId = (uint) ((int) m_EffectMode << 6);
-            var resourceId = (uint) transitionTexture.GetInstanceID();
-            return new Hash128(
-                (uint) material.GetInstanceID(),
-                k_ShaderId + shaderVariantId,
-                resourceId,
-                0
+            var resourceId = EntityId.ToULong(transitionTexture.GetEntityId());
+            var hash = new Hash128(
+                EntityId.ToULong(material.GetEntityId()),
+                k_ShaderId + shaderVariantId
             );
+            hash.Append(ref resourceId);
+            return hash;
         }
 
         public override void ModifyMaterial(Material newMaterial, Graphic graphic)

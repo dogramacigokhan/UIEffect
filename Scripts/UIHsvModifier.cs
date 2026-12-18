@@ -118,10 +118,8 @@ namespace Coffee.UIEffects
                 return k_InvalidHash;
 
             return new Hash128(
-                (uint) material.GetInstanceID(),
-                k_ShaderId,
-                0,
-                0
+                EntityId.ToULong(material.GetEntityId()),
+                k_ShaderId
             );
         }
 
